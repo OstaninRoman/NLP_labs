@@ -1,6 +1,7 @@
 import gensim
 
 pos = ["вещица_NOUN", "шкаф_NOUN"]
+neg = ["дерево_NOUN"]
 
 model_path = "cbow.txt"
 
@@ -8,9 +9,9 @@ word2vec = gensim.models.KeyedVectors.load_word2vec_format(
     model_path, binary=False
 )
 
-dist = word2vec.most_similar(positive=pos, topn=20)
+dist = word2vec.most_similar(positive=pos, negative=neg, topn=20)
 
-targets = {"безделушка", "комод"}
+targets = {"безделушка_NOUN", "комод_NOUN"}
 found = set()
 count = 0
 

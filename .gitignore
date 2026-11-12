@@ -222,3 +222,5 @@ __marimo__/
 
 
 *.pdf
+search.py
+cbow.txt
